@@ -85,7 +85,7 @@ LOCATION '/user/train/salaries/';
 
 ## 数据加载到Hive
 
-       Hive表的数据驻留在HDFS中。使用LOAD DATA命令将数据与表关联。虽然数据实际上并没有“加载”到任何东西，但数据确实被移动： 
+Hive表的数据驻留在HDFS中。使用LOAD DATA命令将数据与表关联。虽然数据实际上并没有“加载”到任何东西，但数据确实被移动： 
 
 对于Hive-managed tables，数据将移动到特殊的Hive子文件夹中
 /apps/hive/warehouse.
