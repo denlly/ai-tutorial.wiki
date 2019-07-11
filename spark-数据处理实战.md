@@ -10,7 +10,9 @@ $ echo $SPARK_HOME
 ./sbin/start-master.sh
 前提是，运行hadoop 服务和hive 服务
 
-关注
+
+
+### 修改日志输出级别
 ./spark/conf/log4j.properties.template
 
 ![image](https://user-images.githubusercontent.com/16236428/61029044-bc673300-a3ec-11e9-9f07-216607add64b.png)
