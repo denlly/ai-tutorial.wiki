@@ -10,6 +10,9 @@ $ echo $SPARK_HOME
 ./sbin/start-master.sh
 前提是，运行hadoop 服务和hive 服务
 
+![image](https://user-images.githubusercontent.com/16236428/61030809-cb4fe480-a3f0-11e9-95b5-d20058396765.png)
+
+
 
 
 ### 修改日志输出级别
@@ -24,3 +27,18 @@ log4j.rootCategory=INFO, console 修改成
   
 停止从服务进程和主服务进程
 stop-slave.sh+stop-master.sh = stop-all.sh
+
+编译spark 可以参照 make_spark [TODO: upload make_spark.txt and make_spark_hadoop_hive.txt]
+
+
+### 运行hive 
+```
+hive> show tables
+hive> desc [table_name]
+```
+
+/opt/hadoop/hive/conf/hive-site.xml
+
+
+
+ 
