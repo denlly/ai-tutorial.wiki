@@ -1,0 +1,22 @@
+-- data: 2019-07-06
+### 设置Spark home
+$ export SPARK_HOME=/opt/hadoop/git/spark
+$ echo $SPARK_HOME
+
+大数据三剑客 hadoop,hive,spark
+
+运行 spark
+./sbin/start-master.sh
+前提是，运行hadoop 服务和hive 服务
+
+关注
+./spark/conf/log4j.properties.template
+
+![image](https://user-images.githubusercontent.com/16236428/61029044-bc673300-a3ec-11e9-9f07-216607add64b.png)
+
+log4j.rootCategory=INFO, console 修改成
+
+![image](https://user-images.githubusercontent.com/16236428/61029239-28e23200-a3ed-11e9-9405-9d8f897f6170.png)
+
+  
+
