@@ -1,4 +1,5 @@
 -- data: 2019-07-06
+
 ### 设置Spark home
 $ export SPARK_HOME=/opt/hadoop/git/spark
 $ echo $SPARK_HOME
@@ -19,4 +20,5 @@ log4j.rootCategory=INFO, console 修改成
 ![image](https://user-images.githubusercontent.com/16236428/61029239-28e23200-a3ed-11e9-9405-9d8f897f6170.png)
 
   
-
+停止从服务进程和主服务进程
+stop-slave.sh+stop-master.sh = stop-all.sh
