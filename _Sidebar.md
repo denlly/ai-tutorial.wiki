@@ -1,7 +1,7 @@
 # BigData
-### [hadoop overview](overview)
-### [hadoop start](Quick-start)
-### [hadoop](Guide)
+### [hadoop overview](hadoop-overview)
+### [hadoop start](hadoop-start)
+### [hadoop](hadoop-guide)
 ### [hive](Examples)	
 
  [Features](Features)	
