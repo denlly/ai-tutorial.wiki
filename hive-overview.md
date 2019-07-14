@@ -21,13 +21,52 @@ Hive使用对象关系映射器 (ORM) 访问关系数据库。
  
 HiveServer2 (HS2) 是Hive clients可以与之通信的网关/ JDBC / ODBC端点。ODBC 允许Excel 和任何BI tool 使用Hive访问Hadoop数据。
 
-HiveServer2 的配置参数在 hive-site.xml文件中设置。
+HiveServer2 的配置参数在 **hive-site.xml** 文件中设置。
 
-HiveServer2不支持身份验证（匿名），Kerberos，LDAP和自定义身份验证。身份验证模式使用hive.server2.authentication参数定义 (NONE, KERBEROS, LDAP 和 CUSTOM)。NONE 是默认值
+HiveServer2不支持身份验证（匿名），Kerberos，LDAP和自定义身份验证。身份验证模式使用hive.server2.authentication参数定义 **(NONE, KERBEROS, LDAP 和 CUSTOM)。NONE 是默认值**
  
 HiveServer2以默认启动查询的用户身份执行查询(hive.server2.enable.doAs=true)。将此参数设置为 false 时，查询将作为HiveServer2进程运行的同一用户运行。
 
+有多种方法可以启动 HiveServer2：
+- $ $HIVE_HOME/bin/hiveserver2
+- $ $HIVE_HOME/bin/hive --service hiveserver2
+
 nohup hive --service metastore &
+
+![image](https://user-images.githubusercontent.com/16236428/61179837-4efe1100-a63d-11e9-9cac-97b6608d3115.png)
+
+![image](https://user-images.githubusercontent.com/16236428/61179844-6b9a4900-a63d-11e9-86d6-826f74166a5b.png)
+
+![image](https://user-images.githubusercontent.com/16236428/61179846-7b199200-a63d-11e9-8997-c175c4fe3be7.png)
+
+# Hive 命令行界面
+应将$ HIVE_HOME / bin路径添加到Linux中的PATH环境变量中。 hive --
+help选项提供hive选项列表。
+
+在Hive CLI中， set和set-v选项将分别在hiveconf， hivevar， system和env名
+称空间以及所有Hadoop属性中显示变量。
+例子：
+
+hive> set; hive> set -v;
+
+-e选项表示在Linux命令行执行。 -S选项表示以静默方式运行。
+
+$ hive -S -e "select * FROM mycooltab" > /tmp/mytabout
+使用 set 命令查找属性值。
+
+$ hive -S -e "set" | grep auth 35运行包含 SQL 代码的脚本文件。
+
+$ hive -f /hscripts/myrockingquery.hql
+
+在Hive CLI可以运行Bash shell 命令
+hive> ! whoami;
+
+在Hive CLI可以运行Hadoop dfs 命令。 可以在不先输入hadoop的情况下运
+行Dfs命令。
+
+hive> dfs -ls /user;
+
+Beeline 连接到Hive Server2 instance。 Hive clients 连接到HiveServer instance.
 
 # 处理Hive SQL语句
 
