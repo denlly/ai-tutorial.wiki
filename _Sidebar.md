@@ -6,4 +6,5 @@
 ### [Hive overview](hive-overview)
 ### [Hive install](hive-install)
 ### [Spark overview](spark-overview)
+### [Spark Install](spark-install)
  [Features](Features)	
