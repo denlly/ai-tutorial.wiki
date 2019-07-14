@@ -79,3 +79,21 @@ $ hdfs dfs -ls / my_storage /
 通过发出以下命令获取HDFS命令选项的完整列表：
 
 $ hdfs dfs -help
+
+
+要测试hadoop文件系统集群，请在HDFS文件系统中创建一个随机目录，并将文件从本地文件系统复制到HDFS存储（将数据插入HDFS）。
+```
+$ hdfs dfs -mkdir / my_storage
+$ hdfs dfs -put LICENSE.txt / my_storage
+```
+
+查看文件内容或列出HDFS文件系统内的目录，发出以下命令：
+```
+$ hdfs dfs -cat /my_storage/LICENSE.txt
+$ hdfs dfs -ls / my_storage /
+```
+通过发出以下命令获取HDFS命令选项的完整列表：
+
+$ hdfs dfs -help
+
+
