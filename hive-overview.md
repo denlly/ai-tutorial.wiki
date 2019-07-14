@@ -78,6 +78,19 @@ Hive是基于Hadoop提供SQL接口和关系模型的系统。使用Hive时，将
 
 将Hive查询转换为MapReduce程序后，Hadoop可以使用并行处理和分布式数据库，使用高度可扩展且高度可用的Hadoop基础架构生成结果。
 
+# Hive Data Hierarchical Structures
+
+- Databases:在Hive中， 数据库是分隔表和数据结构的命名空间。 默认数
+据库目录由hive.metastore.warehouse.dir参数定义。 每个数据库定义一个
+目录。 通过指定路径来覆盖默认位置。 可以将注释和其他属性添加到
+数据库定义中。 USE命令用于定义当前数据库。 以下所有命令都将在
+当前数据库中的对象上执行。 可以使用ALTER DATABASE命令修改数
+据库属性。
+- Tables: 模式对象（将关系定义映射到基础数据的抽象表定义）
+- Partitions:将表数据物理地分离为单独的数据单元。
+- Buckets (or Clusters): 可以基于表的某些列的散列函数对每个分区中的
+数据进行子分区。
+
 # Hive Tables
 
 存储在HDFS中的数据是模式读取的，这意味着Hive在写入时不会控制数据的完整性。对于Hive Managed tables，表名是Hive将分配给HDFS目录的名称。对于外部表，文件可以位于HDFS中的任何文件夹中。 
@@ -149,3 +162,20 @@ INSERT INTO birthdays SELECT firstName, lastName, birthday FROM customers WHERE 
  
 birthdays表将包含生日列不为null的所有客户
 
+## 运行SQL查询
+
+SELECT * FROM customers;
+用WHERE clause选择列表中的行:
+FROM customers SELECT firstName, lastName, address, zip WHERE
+orderID > 0 GROUP BY zip;
+
+## 使用Hive 的优点是可以用SQL:
+
+SELECT customers.*, orders.* FROM customers JOIN orders ON
+(customers.customerID = orders.customerID);
+outer join, 用 OUTER 关键字：
+
+SELECT customers.*, orders.* FROM customers LEFT OUTER JOIN orders ON
+(customers.customerID = orders.customerID);
+
+在上面的SELECT中， 将为每个客户返回一行， 包括那些没有任何订单的客户。
