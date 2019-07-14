@@ -7,4 +7,5 @@
 ### [Hive install](hive-install)
 ### [Spark overview](spark-overview)
 ### [Spark Install](spark-install)
+### [Mysql Install](mysql-install)
  [Features](Features)	
