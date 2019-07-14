@@ -3,6 +3,6 @@
 ### [hadoop overview](hadoop-overview)
 ### [hadoop start](hadoop-start)
 ### [hadoop](hadoop-guide)
-### [hive overview](hive-overview)
-### [hive install](hive-install)	
+### [Hive overview](hive-overview)
+### [Hive install](hive-install)	
  [Features](Features)	
