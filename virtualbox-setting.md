@@ -107,13 +107,16 @@ vi /opt/hadoop/etc/hadoop/hdfs-site.xml
 假设你已经完成了最后一次home：
 能够使用putty登录VM
 在家庭作业doc下更新了以下3个文件和正确的IP地址：
+```
 /etc/hosts
 /opt/hadoop/etc/hadoop/slaves
 /opt/hadoop/etc/hadoop/hdfs_site.xml
+```
 如果上述操作未完成，请先完成，否则将无法继续操作下一步。
 
 完成以下工作，要小心操作：
 1.清理并清除一些磁盘空间
+```
 cd /opt/hadoop
 ls *.gz
 如果有，请操作如下：
@@ -125,36 +128,55 @@ sudo –i
 cd /tmp
 rm –rf /tmp/*
 exit 
+```
 
 2.启动hadoop，作为hadoop user在/ opt / hadoop中运行以下命令：
+
+```
 cd /opt/hadoop
 start-dfs.sh
 start-yarn.sh
+```
+
 可以使用命令jps来检查Hadoop java进程
+```
 jps
+```
 
 一旦hadoop启动后，可以作为hadoop user继续启动hive
+```
 cd /opt/hadoop/hive
 
 nohup hive --service metastore &
+```
 需要等几分钟
 可以使用命令jps进行检查，你应该能看到一个名为RunJar的进程
 然后进入hive client
+```
 hive
+```
 在hive命令提示符下，可以执行类似命令：
+```
 show tables
+```
 如何退出hive client：
+```
 quit;
+```
 
 如何终止 hive service？
+```
 jps
+```
 使用jps显示RunJar进程id并终止该进程
+```
 Kill -9 <RunJar process id (some numbers)>
-
+```
 如何终止hadoop？
+```
 stop-dfs.sh
 stop-yarn.sh
-
+```
 # 下载并安装winscp
 下载地址：https://winscp.net/eng/index.php
 有时你需要将文件从PC端复制到Linux VM，但是得用winscp才能复制文件
