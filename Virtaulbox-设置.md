@@ -1,3 +1,7 @@
+# 下载Virtualbox
+
+https://drive.google.com/open?id=10FqL0Ny_nD-XYggPZB4hUySFXYbp5dxo
+
 # Virtaulbox 网络设置
 
 在关闭情况下设置 VM 虚机，将网络设置 从桥接模式改为NAT模式（）
@@ -13,11 +17,9 @@
 * 第3步：单击Port Forwarding
 * 第4步：在Port Forwarding弹出窗口中，单击添加（+）图标
 * 第5步：输入端口转发规则：
-  * Procotol:  TCP
-  * Host IP:  empty（不要输入任何东西，置空）
-  * Host Port:  30（可以输入其他已知的未使用端口）
-  * Guest IP:  10.0.2.15
-  * Guest port:  22
+
+![image](https://user-images.githubusercontent.com/16236428/61455400-fceb2180-a995-11e9-9e2e-3fe42833d347.png)
+
 注意：端口22是ssh守护程序（服务器）在guest VM上侦听的端口
 * 第6步： 单击“ok”关闭端口转发窗口
 * 第7步： 在父网络窗口中单击ok
