@@ -341,8 +341,10 @@ Successfully installed backports.functools-lru-cache-1.5 cycler-0.10.0 kiwisolve
 -bash-4.2$ python -c "import matplotlib"
 -bash-4.2$
 ```
+```
 
 安装pandas python 软件包：
+
 ```
 [root@master ~]# pip install pandas --upgrade Collecting pandas
 
@@ -372,4 +374,140 @@ Successfully installed pandas-0.23.4
 安装后完成环境搭建
 发现hadoop 出了一点问题：
 
+```
+/opt/hadoop/logs
 
+-bash-4.2$ ls -ltr *.log
+
+-rw-r--r--. 1 hadoop hadoop 136618 Nov  3 03:32 yarn-hadoop-nodemanager-master.log
+
+-rw-r--r--. 1 hadoop hadoop  64271 Nov  3 03:37 hadoop-hadoop-datanode-master.log
+
+-rw-rw-r--. 1 hadoop hadoop  82741 Nov  3 03:38 yarn-hadoop-resourcemanager-master.log
+
+-rw-r--r--. 1 hadoop hadoop  65593 Nov  3 03:38 hadoop-hadoop-namenode-master.log
+
+-rw-r--r--. 1 hadoop hadoop  58469 Nov  3 03:38 hadoop-hadoop-secondarynamenode-
+
+master.log
+
+-bash-4.2$ grep 55555 hadoop-hadoop-datanode-master.log
+
+java.net.BindException: Problem binding to [mster:55555] java.net.BindException: Address already in use; For more details see: http://wiki.apache.org/hadoop/BindException
+
+java.net.BindException: Problem binding to [mster:55555] java.net.BindException: Address
+
+already in use; For more details see: http://wiki.apache.org/hadoop/BindException 2018-11-03 03:33:37,429 INFO org.apache.hadoop.hdfs.server.datanode.DataNode: Opened streaming server at /192.168.0.106:55555
+
+java.net.BindException: Problem binding to [mster:55555] java.net.BindException: Address
+
+already in use; For more details see:  http://wiki.apache.org/hadoop/BindException
+```
+
+结果datanode 被关掉了。原因是 以前残留下来的java 进程 – 以前的datanode还在运行，占了网络端口。
+解决办法：
+
+```
+stop-dfs.sh
+stop yarn.sh
+ps –ef | grep java
+jps
+Kill -9 <java pid>
+
+start-dfs.sh
+start-yarn.sh
+
+
+-bash-4.2$ jps | wc -l
+6
+
+-bash-4.2$ ps -ef | grep java | wc -l
+6
+```
+把原始数据送到HDFS文件夹内：
+
+```
+/home/hadoop/ctr
+
+-bash-4.2$ ls
+
+ctr_data.zip git1 sampleSubmission.csv test.csv train train.20181103 train.csv train.org
+
+-bash-4.2$ hdfs dfs -put sampleSubmission.csv /user/data -bash-4.2$ hdfs dfs -put test.csv /user/data -bash-4.2$ hdfs dfs -put train.csv /user/data
+
+检验文件：
+-bash-4.2$ hdfs dfs -ls /user/data
+
+Found 3 items
+
+-rw-r--r-- 3 hadoop supergroup 116257709 2018-11-03 02:41 /user/data/sampleSubmission.csv
+
+-rw-r--r--	3 hadoop supergroup 705791442 2018-11-03 02:41 /user/data/test.csv
+
+-rw-r--r--	3 hadoop supergroup 6311147778 2018-11-03 02:43
+
+/user/data/train.csv
+
+-bash-4.2$
+```
+
+Logicstic Regression -- 逻辑回归：
+https://en.wikipedia.org/wiki/Logistic_regression
+https://baike.baidu.com/item/Logistic%E6%A8%A1%E5%9E%8B/355091?fr=aladdin
+应用例子：
+https://github.com/stuti-deshpande/Predicting-Click-Through-Rate-using-Logistic-Regression
+下载和安装：
+git clone https://github.com/stuti-deshpande/Predicting-Click-Through-Rate-using-Logistic-Regression.git
+
+我的虚拟机：
+```
+
+-bash-4.2$ pwd
+/home/hadoop/ctr/git1
+-bash-4.2$ cd Predicting-Click-Through-Rate-using-Logistic-Regression -bash-4.2$ ls
+Code  Output  Pseudocode  README.txt
+-bash-4.2$ cat README.txt
+
+
+Dataset Link: https://www.kaggle.com/c/avazu-ctr-prediction/data i.e. Kaggle CTR Prediction dataset.
+
+Using Logistic Regression to train the model with the training dataset:
+
+--Optimizing the parameters using Gradient Descent:
+
+Trained the model using LogisticRegressionWithSGD (from pyspark.mllib.classification) with train method by passing parameters as iterations=15, step=1, miniBatchFraction=1, regType=None, validateData="False". Recorded the time to run the Gradient Descent on training dataset which is 110.34 minutes.
+
+--Optimizing the parameters using Stochastic Gradient Descent:
+
+Trained the model using LogisticRegressionWithSGD ( from pyspark.mllib.classification) with train method by passing parameters as iterations=100, step=0.01, miniBatchFraction=0.01, regType=None, validateData="False". Recorded the time to run the Gradient Descent on training dataset which is 148.36 minutes.
+
+--Obtained the graph of time to train vs. size of the training set to compare both methods, for the best optimized parameters thus obtained.
+
+--Using Logistic Regression with Stochastic Gradient Descent to perform testing on the test dataset.
+
+--Retraining the model using L2 Regularization along with the Stochastic Gradient
+
+Descent. accuracy raised up to 0.8341
+		
+```
+
+1.提交的文件夹里包含三个子文件夹：Code, Pseudocode and Output
+2.子文件夹Code下包含以下四个文件：
+
+  - ①. 文件夹 Task1-Vectorization：关于Task-1的python 脚本 part1.py
+  - ②. 文件夹Task-2-Gradient Descent：关于梯度下降Task-2的python脚本part2-gd.py
+  - ③. 文件夹Task-2-Stochastic-Gradient-Descent：关于随机梯度下降的python 脚本part2-sgd.py
+  - ④. 文件夹 Task3-L2-Regularization：关于Task-4的python脚本part3.py
+
+3.子文件夹Pseudocode 包含以下四个文件：
+  - ①. 文件夹Task1-Vectorization：关于Task-1的python脚本part1.txt
+
+  - ②. 文件夹Task-2-Gradient Descent：关于梯度下降Task-2的python脚本part2-GD.txt
+
+  - ③. 文件夹Task-2-Stochastic-Gradient-Descent：关于随机梯度下降的 python 脚本part2-SGD.txt
+
+  - ④. 文件夹Task3-L2-Regularization：关于Task-4的python脚本part3-L2Regularisation.txt
+
+4.子文件夹Output有3个输出文件快照，包括评估指标、其中有一张表用于展示文件大小和运行时间之间的关系
+
+5.Report-Assignment3.docx 详细说明了完成任务的步骤和方法，且附有简要说明，此外还包括结果（评估指标的结果）和结论
