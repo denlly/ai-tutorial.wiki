@@ -41,27 +41,23 @@ https://drive.google.com/open?id=10FqL0Ny_nD-XYggPZB4hUySFXYbp5dxo
 # 配置hadoop 修改虚机下的3个文件
 
 成为root（admin）user：
+
+```
 sudo –i
 输入 password (123456)
-vi /etc/hosts  
+vi /etc/hosts
 
-
-> 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
->
-> ::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
->
->  _10.0.2.15   master master.hadoop.lan_ 
->
-> _10.0.2.15   slave01 slave02_
-
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
+10.0.2.15   master master.hadoop.lan
+10.0.2.15   slave01 slave02
+```
 保存并退出
 然后在OS提示符下输入exit，保留root user＃
-
-> vi /opt/hadoop/etc/hadoop/slaves
->
-> #localhost
->
-> 10.0.2.15   master master.hadoop.lan
+```
+vi /opt/hadoop/etc/hadoop/slaves
+#localhost
+10.0.2.15   master master.hadoop.lan
 
 ```
 vi /opt/hadoop/etc/hadoop/hdfs-site.xml
