@@ -113,6 +113,7 @@ Dataset几乎就是一个RDD，除了它还包括一个schema，这个schema 很
 DataFrame。
 以下内容基于JSON文件的内容创建DataFrame：
 
+```
 # spark是已有的SparkSession
 df = spark.read.json("examples/src/main/resources/people.json")
 #在stdout显示DataFrame内容df.show()
@@ -122,8 +123,7 @@ df = spark.read.json("examples/src/main/resources/people.json")
 # |null|Michael| 
 # | 30|	Andy| # | 19| Justin|
 # +----+-------+
-
-
+```
 
 无类型数据集操作（又名DataFrame操作）
 DataFrames为Scala，Java，Python和R中的结构化数据操作提供特定于域的语言。
