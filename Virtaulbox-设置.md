@@ -26,7 +26,7 @@ https://drive.google.com/open?id=10FqL0Ny_nD-XYggPZB4hUySFXYbp5dxo
 
 ## 二、启动VM，等到它启动（几分钟后）：
 
-![image](https://user-images.githubusercontent.com/16236428/61179201-b6fa2a80-a630-11e9-8887-0749c86ccf52.png)
+![image](https://user-images.githubusercontent.com/1623641. 28/61179201-b6fa2a80-a630-11e9-8887-0749c86ccf52.png)
 
 ## 三、在主机上启动putty或ssh
 
@@ -52,15 +52,19 @@ vi /etc/hosts
 10.0.2.15   master master.hadoop.lan
 10.0.2.15   slave01 slave02
 ```
+
 保存并退出
 然后在OS提示符下输入exit，保留root user＃
+
 ```
 vi /opt/hadoop/etc/hadoop/slaves
 #localhost
 10.0.2.15   master master.hadoop.lan
+```
 
 ```
 vi /opt/hadoop/etc/hadoop/hdfs-site.xml
+
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
 <!--
@@ -102,14 +106,17 @@ vi /opt/hadoop/etc/hadoop/hdfs-site.xml
 ```
 
 # 练习：
+
 假设你已经完成了最后一次home：
 能够使用putty登录VM
 在家庭作业doc下更新了以下3个文件和正确的IP地址：
-```
+
+``` shell
 /etc/hosts
 /opt/hadoop/etc/hadoop/slaves
 /opt/hadoop/etc/hadoop/hdfs_site.xml
 ```
+
 如果上述操作未完成，请先完成，否则将无法继续操作下一步。
 
 完成以下工作，要小心操作：
