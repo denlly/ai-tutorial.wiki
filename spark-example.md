@@ -297,6 +297,67 @@ K-means算法是最为经典的基于划分的聚类方法， 是十大经典数
 /opt/hadoop/git/spark/examples/src/main/scala/org/apache/spark/examples
 /m/KMeansExample.scala
 
-课后观看：
+
+## Naive Bayes
+
+Naive Bayes (朴素贝叶斯)分类器是一类简单的概率分类器， 它基于贝叶斯定理应用特征之间的强（天真）独立假设。 spark.ml实现目前支持多项式朴素贝叶斯和伯努利朴素贝叶斯。 可以在MLlib的Naive Bayes部分找到。
+
+原始数据 （这是已发生的）：
+
+![image](https://user-images.githubusercontent.com/16236428/61437222-1c228880-a96f-11e9-996b-4958369d9a5e.png)
+
+![image](https://user-images.githubusercontent.com/16236428/61437242-28a6e100-a96f-11e9-91f5-a90a1ce063be.png)
+
+假定我们有新的天气组合：
+
+![image](https://user-images.githubusercontent.com/16236428/61437277-3c524780-a96f-11e9-82da-84fd80f95f9e.png)
+
+
+提示： 
+
+1. 根据原始数据，算出每个参数的概率
+2. 同等对待每个参数的概率 
+
+P 去玩= (2/9 ) * (3/9)*（3/9）* (3/9) = 0.0082 
+
+P 不去玩 = (3/5) * (1/5) * (4/5) * (3/5) = 0.0577
+
+![image](https://user-images.githubusercontent.com/16236428/61437325-5f7cf700-a96f-11e9-9381-ce76047be2c9.png)
+
+
+基于贝叶斯规则，该规则说：如果有假设h和数据D与假设有关，那么： 
+(1) 贝叶斯规则：
+
+![image](https://user-images.githubusercontent.com/16236428/61437377-81767980-a96f-11e9-85e2-381f90a6d26c.png)
+
+- P(h)： h的独立概率：先验概率 
+- P(D)： D的独立概率 
+- P(D|h)： 假定h已发生条件下， D发生的概率， 
+- P(h|D)： 那么，假定D已发生条件下， h发生的概率， （后置概率）
+
+/usr/spark- 2.3.1/examples/src/main/scala/org/apache/spark/examples/ml/NaiveBaye sExample.scala
+
+
+## 课后观看：
 https://v.youku.com/v_show/id_XMjU3MDkxNjQwNA==.html?spm=a2h
 0k.11417342.soresults.dtitle
+
+学生课后阅读：
+
+分类和回归 
+
+https://spark.apache.org/docs/2.2.0/ml-classification- regression.html#naive-bayes 
+
+后期查询有中文版本参考： 
+
+2.0.2的中文文档对应的网址： 
+
+http://cwiki.apachecn.org/pages/viewpage.action?pageId=9406543
+
+学生课后阅读：Spark SQL, DataFrames and Datasets Guide 
+
+https://spark.apache.org/docs/latest/sql-programming-guide.html 
+
+后期查询有中文版本参考： 
+
+http://spark.apachecn.org/docs/cn/2.2.0/sql-programming-guide.html
