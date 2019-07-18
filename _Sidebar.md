@@ -1,5 +1,5 @@
 # BigData
-### [virtualbox setting](virtualbox-setting)
+### [virtualbox 设置](virtualbox-setting)
 ### [hadoop overview](hadoop-overview)
 ### [hadoop start](hadoop-start)
 ### [hadoop](hadoop-guide)
