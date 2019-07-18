@@ -26,7 +26,7 @@ https://drive.google.com/open?id=10FqL0Ny_nD-XYggPZB4hUySFXYbp5dxo
 
 ## 二、启动VM，等到它启动（几分钟后）：
 
-![image](https://user-images.githubusercontent.com/1623641. 28/61179201-b6fa2a80-a630-11e9-8887-0749c86ccf52.png)
+![image](https://user-images.githubusercontent.com/16236428/61179201-b6fa2a80-a630-11e9-8887-0749c86ccf52.png)
 
 ## 三、在主机上启动putty或ssh
 
