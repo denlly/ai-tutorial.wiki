@@ -220,6 +220,7 @@ at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.checkNameNodeSafeMode
   > hdfs fsck  /  -delete
 注意: 这种方式会出现数据丢失，损坏的block会被删掉
 
-最终 启动hadoop 和 hive 后结果是这样的就大功告成了✈ ♔
+最终 启动hadoop 和 hive 后结果是这样的就大功告成了✈✈✈ 
+
 ![image](https://user-images.githubusercontent.com/16236428/61505860-d919f100-aa12-11e9-978f-3e5b0ae219c4.png)
 
