@@ -6,7 +6,7 @@
 
 https://drive.google.com/drive/folders/1-Xc-f-VUwvq5nwMNo7SmLgvCdbAgDxvF
 
-我们将演示如何在课堂上进行设置.
+我们将演示如何在课堂上进行设置.具体配置过程可以按照 [virtualbox 设置](Virtaulbox-设置) 
 
 ## 下载安装putty
 Host：localhost
@@ -97,3 +97,6 @@ $ hdfs dfs -ls / my_storage /
 $ hdfs dfs -help
 
 
+## 参考资料
+
+[hadoop-project-dist/hadoop-common/SingleCluster.html](https://hadoop.apache.org/docs/r2.7.1/hadoop-project-dist/hadoop-common/SingleCluster.html)
