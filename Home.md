@@ -1,1 +1,10 @@
-Welcome to the ai-tutorial wiki!
+# Welcome to the ai-tutorial wiki!
+
+> 这是我在学习大数据和人工智能相关知识的过程笔记。结合了上课的资料整理和我完成过程的一点点心得体会。
+
+内容包括如下部分
+
+大数据的部分
+- vm环境搭建
+- 理论概念
+- 实操实战
