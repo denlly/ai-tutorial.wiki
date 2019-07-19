@@ -194,3 +194,32 @@ stop-yarn.sh
 然后你就可以将文件从左侧（PC侧）拖动到右侧（Linux侧）或反向拖动
 
 ![image](https://user-images.githubusercontent.com/16236428/61179301-5f5cbe80-a632-11e9-96a1-d9a2c18e6b1a.png)
+
+
+## 实战心得
+
+整个步骤都不是很复杂，就是时间有点纠结。下载还好，关键是运行 __start-all.sh__ 时候经常会出现莫名其妙的错误，安静下来。毕竟我也不是一地个吃螃蟹的人，总结下来就是两点
+- 硬盘要 __大__ 因为hadoop本身就是一个吃硬盘的软件，需要有足够的硬盘空间。否则会进入安全模式，类似如下
+
+```
+The number of live datanodes 3 has reached the minimum number 0.
+Safe mode will be turned off automatically once the thresholds have been reached.
+Caused by: org.apache.hadoop.hdfs.server.namenode.SafeModeException: Log not rolled.
+ Name node is in safe mode.
+The reported blocks 632758 needs additional 5114 blocks to reach the threshold 0.9990
+of total blocks 638510.
+The number of live datanodes 3 has reached the minimum number 0.
+Safe mode will be turned off automatically once the thresholds have been reached.
+at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.checkNameNodeSafeMode
+```
+原因就是 由于系统断电，内存不足，硬盘不足(我应该是这个原因)等原因 导致dataNode丢失超过设置的丢失百分比，系统自动进入安全模式
+解决办法
+- 步骤 1     执行命令退出安全模式：
+  > hadoop dfsadmin -safemode leave
+- 步骤 2     执行健康检查，删除损坏掉的block。
+  > hdfs fsck  /  -delete
+注意: 这种方式会出现数据丢失，损坏的block会被删掉
+
+最终 启动hadoop 和 hive 后结果是这样的就大功告成了✈ ♔
+![image](https://user-images.githubusercontent.com/16236428/61505860-d919f100-aa12-11e9-978f-3e5b0ae219c4.png)
+
