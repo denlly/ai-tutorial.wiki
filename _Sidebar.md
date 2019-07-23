@@ -16,6 +16,7 @@
 
 ...
 ### [Kafka 初撩](kafka-overview)
+### [Nifi 初撩](nifi-overview)
 ...
 ### [kafuka task](kafuka-task)
 #### [0713 notebook](0713-notebook)
