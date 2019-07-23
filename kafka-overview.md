@@ -1,0 +1,221 @@
+# Apache Kafka 初撩
+
+## 概念
+Kafka Streams只是一个建立在流行的数据提取平台Apache Kafka之上的库。 源代码作为Kafka项目的一部分提供。 它由Confluent提供，这是一家由 LinkedIn的Kafka项目的原始开发者创建的创业公司。
+
+在最近的过去，Apache Kafka成为最受欢迎的实时大型message系统。 它已 迅速成为当代数据平台的核心基础架构构建块。 它被成千上万家公司广泛应 用于各行各业，包括Netflix，思科，PayPal和Twitter。
+
+sample用例：需要嵌入式流处理功能的微服务和独立应用程序，而不依赖于复 杂的集群。
+
+sample用例：针对使用Kafka进行输入的应用程序的优化流处理。
+
+## Kafka 安装
+
+### 安装介质要求
+
+- 一个CentOS 7服务器和一个具有sudo权限的非root用户
+- 服务器上至少有4GB的RAM，没有这么多RAM的安装可能导致Kafka服务失败，Java 虚拟机（JVM）在启动期间抛出“Out Of Memory”异常。
+- OpenJDK 8安装在服务器上。 按照这些说明安装特定版本的OpenJDK。
+- Kafka是用Java编写的，所以它需要一个JVM；但是，它的启动shell脚本有一个版本检测错误，导致它无法启动8以上的JVM版本。
+
+### 步骤
+
+1. 为Kafka创建用户
+由于Kafka可以通过网络处理请求，因此应该为其创建专用用户。
+
+```
+sudo useradd kafka -m
+// -m标志确保将为用户创建主目录。 该主目录/ home / kafka将作为我们的工作区 目录，用于执行以下部分中的命令。
+sudo passwd kafka 
+// 使用adduser命令将kafka用户添加到wheel组，以便它具有安装Kafka依赖项所需的权限：
+sudo usermod -aG wheel kafka 
+// kafka用户现已准备就绪。 
+// 使用su登录此帐户： 
+su -l kafka
+```
+
+2. 下载和提取Kafka二进制文件
+
+```
+// 将kafka二进制文件下载并解压缩到我们kafka用户主目录中的专用文件夹中。 首先，在/home/kafka中创建一个名为Downloads的目录来存储下载： 
+
+Mkdir ~/Downloads 
+
+// 使用curl下载Kafka二进制文件： 
+
+curl“http://www-eu.apache.org/dist/kafka/1.1.0/kafka_2.12-1.1.0.tgz”-o ~/ Downloads/kafka.tgz
+
+// 创建一个名为kafka的目录并切换到此目录。 Kafka安装的基本目录： 
+
+mkdir ~/kafka && cd ~/kafka
+
+// 使用tar命令解压缩下载的存档： 
+
+tar -xvzf ~/Downloads/kafka.tgz --strip 1
+
+```
+3. 配置Kafka服务器
+
+Kafka的默认行为将不允许删除可以发布消息的主题，类别，组或订阅源名称。 要修改 它，编辑配置文件。 Kafka的配置选项在server.properties中指定。 使用vi或您喜欢的编辑器打开此文件： 
+
+```
+Vi ~/kafka/config/server.properties
+
+# 并将以下内容添加到文 件的底部：
+
+delete.topic.enable = true
+```
+
+4. 创建系统单元文件并启动Kafka服务器
+
+在本节中，我们将为Kafka服务创建systemd单元文件。 这将帮助我们执行常见 的服务操作，例如以与其他Linux服务一致的方式启动，停止和重新启动Kafka。 
+
+Zookeeper是Kafka用于管理其集群状态和配置的服务。 它通常在许多分布式系 统中用作不可或缺的组件。
+
+为zookeeper创建单元文件： 
+```
+sudo vi /etc/systemd/system/zookeeper.service 
+
+[Unit] 
+Requires=network.target remote-fs.target
+After=network.target remote-fs.target
+
+[Service]
+Type=simple
+User=kafka
+ExecStart=/home/kafka/kafka/bin/zookeeper-server-start.sh
+/home/kafka/kafka/config/zookeeper.properties
+ExecStop=/home/kafka/kafka/bin/zookeeper-server-stop.sh
+Restart=on-abnormal
+
+[Install] 
+WantedBy=multi-user.target
+```
+
+[Unit]部分指定Zookeeper在启动之前需要联网并且文件系统准备就绪。 [Service]部分指定systemd应使用zookeeper-server-start.sh和zookeeper-server- stop.sh shell文件来启动和停止服务。 它还指定Zookeeper如果异常退出则应自 动重启。
+
+接下来，为kafka创建systemd服务文件：
+
+```
+sudo vi /etc/systemd/system/kafka.service
+
+[Unit]
+Requires=zookeeper.service
+After=zookeeper.service
+
+[Service]
+Type=simple
+User=kafka
+ExecStart=/bin/sh -c '/home/kafka/kafka/bin/kafka-server-start.sh
+/home/kafka/kafka/config/server.properties > /home/kafka/kafka/kafka.log 2>&1'
+ExecStop=/home/kafka/kafka/bin/kafka-server-stop.sh
+Restart=on-abnormal
+
+[Install]
+WantedBy=multi-user.target
+```
+
+[Unit]部分指定此单元文件依赖于zookeeper.service。 这将确保zookeeper在kafa 服务启动时自动启动。
+
+[Service]部分指定systemd应使用kafka-server-start.sh和kafka-server-stop.sh shell 文件来启动和停止服务。 它还指定如果Kafka异常退出则应自动重启。
+
+
+已经定义了单位，使用以下命令启动Kafka：
+
+> sudo systemctl start kafka 
+
+要确保服务器已成功启动，检查kafka单元的日志日志：
+
+> journalctl -u kafka
+
+应该看到类似于以下内容的输出：
+
+```
+Output
+Jul 17 18:38:59 kafka-centos systemd[1]: Started kafka.service.
+```
+现在有一个Kafka服务器侦听端口9092。
+
+虽然已经启动了kafka服务，但如果要重新启动服务器，它将不会自动启动。 要在服务器 启动时启用kafka，运行： 
+
+> sudo systemctl enable kafka
+
+现在我们已经启动并启用了服务，检查安装。
+
+5. 测试安装
+
+让我们发布并使用“Hello World”消息以确保Kafka服务器正常运行。 在Kafka中发布消息 需要： 
+
+- 生产者，可以将记录和数据发布到主题。 
+- 消费者，从主题中读取消息和数据。 
+
+首先，键入以下命令创建名为TutorialTopic的主题： 
+> ~/kafka/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 -- partitions 1 --topic TutorialTopic 
+
+可以使用 __kafka-console-producer.sh__ 脚本从命令行创建生成器。 它期望Kafka服务器的主机 名，端口和主题名称作为参数。 
+
+通过键入以下内容将字符串“Hello，World”发布到TutorialTopic主题： 
+
+> echo "Hello, World" | ~/kafka/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic TutorialTopic > /dev/null
+
+接下来，可以使用kafka-console-consumer.sh脚本创建Kafka使用者。 它期望ZooKeeper服 务器的主机名和端口，以及主题名称作为参数。 
+
+以下命令使用来自TutorialTopic的消息。 注意使用--from-beginning标志，它允许消费在消 费者启动之前发布的消息： 
+
+> ~/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic TutorialTopic - -from-beginning 
+
+如果没有配置问题，终端中看到Hello，World： 
+
+Hello, World 该脚本将继续运行，等待更多消息发布到该主题。 随意打开一个新的终端并启动一个生 产者发布更多的消息。 可在消费者的输出中看到它们。 
+
+完成测试后，按CTRL + C以停止使用者脚本。 现在已经测试了安装，继续安装KafkaT。
+
+6. 安装KafkaT（非必须）
+KafkaT是Airbnb的一款工具，可让更轻松地查看有关Kafka群集的详细信息， 并从命令行执行某些管理任务。 因为它是一个Ruby gem 程序，所以需要 Ruby才能使用它。 还需要ruby-devel和与构建相关的软件包，例如make和 gcc，以便能够构建它所依赖的其他gem。 使用yum安装它们：
+
+> sudo yum install ruby ruby-devel make gcc patch
+
+注意： 软件包如已安装， 它会跳过。 使用gem命令安装KafkaT： 
+
+> sudo gem install kafkat
+
+KafkaT使用.kafkatcfg作为配置文件来确定Kafka服务器的安装和日志目录。 它还应该 有一个条目将KafkaT指ZooKeeper实例。 
+
+创建一个名为.kafkatcfg的新文件： 
+
+vi ~/.kafkatcfg
+
+添加以下行以指定有关Kafka服务器和Zookeeper实例的必需信息： 
+
+```
+{
+ "kafka_path": "~/kafka",
+ "log_path": "/tmp/kafka-logs",
+ "zk_path": "localhost:2181"
+}
+
+```
+现在准备好使用KafkaT了。 首先，可以使用它来查看有关所有Kafka分区的详细信息：
+
+```
+[kafka@master kafka]$ kafkat partitions 
+[DEPRECATION] This gem has been renamed to optimist and will no longer be supported. Please switch to optimist as soon as possible. 
+Topic Partition Leader Replicas ISRs 
+__consumer_offsets 0 0 [0] [0] 
+__consumer_offsets 1 0 [0] [0] 
+TutorialTopic 0 0 [0] [0]
+```
+可看到TutorialTopic以及__consumer_offsets，这是Kafka用于存储客户端相关信息的内部 主题。 可以忽略以__consumer_offsets开头的行。 要了解有关KafkaT的更多信息，请参阅其GitHub存储库。
+https://github.com/airbnb/kafkat
+
+你不需要下载，因为你已安装了。
+
+## Kafka 应用
+
+## Java & Kafka 应用
+
+## Apache Kafka 和 Spark Stream 流媒体的实用案例：
+
+http://blog.jaceklaskowski.pl/2015/07/20/real-time-data-processing-using-apache- kafka-and-spark-streaming.html
+
+## Apache Graphx (图运算）
