@@ -6,6 +6,7 @@ Kafka Java 实战:
 
 vi SimpleProducer.java
 
+```
 // 程序开始
 //import util.properties packages
 import java.util.Properties;
@@ -70,6 +71,7 @@ public class SimpleProducer {
                producer.close();
    }
 }
+```
 
 
 编译:
@@ -100,6 +102,7 @@ java -cp "/home/kafka/kafka/libs/*":. SimpleProducer TutorialTopic
 
 消费者Java程序: SimpleConsumer.java
 
+```
 vi SimpleConsumer.java
 
 
@@ -149,20 +152,23 @@ public class SimpleConsumer {
       }
    }
 }
+```
 
 编译:
 
+```
 javac -cp "/home/kafka/kafka/libs/*" ./SimpleConsumer.java
-
+```
 启动Java 消费者程序接受信息(一直在运行):
-
+```
 java -cp "/home/kafka/kafka/libs/*":. SimpleConsumer TutorialTopic
-
+```
 再启动Java 生产者程序发送信息:
-
+```
 java -cp "/home/kafka/kafka/libs/*":. SimpleProducer TutorialTopic
-
+```
 你会看到消费者程序显示如下接受信息：
+```
 [kafka@master kafka_programming]$ java -cp "/home/kafka/kafka/libs/*":. SimpleConsumer TutorialTopic
 Subscribed to topic TutorialTopic
 offset = 20, key = 0, value = 0
@@ -175,7 +181,7 @@ offset = 26, key = 6, value = 6
 offset = 27, key = 7, value = 7
 offset = 28, key = 8, value = 8
 offset = 29, key = 9, value = 9
-
+```
 
 
 
