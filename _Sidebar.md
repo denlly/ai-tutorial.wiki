@@ -15,7 +15,7 @@
 ### [kaggle and Jyptyer notebook overview](kaggle-jypter-overview)
 
 ...
-### [基于数据挖掘的房价预测咨询系统](基于数据挖掘的房价预测咨询系统)
+### [Kafka 初撩](kafka-overview)
 ...
 ### [kafuka task](kafuka-task)
 #### [0713 notebook](0713-notebook)
