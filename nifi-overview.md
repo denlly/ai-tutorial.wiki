@@ -78,5 +78,10 @@ http://www.hivemq.com/demos/wesocket-client/
 
 定义一个主题
 
-# Nifi shizhan 
+# Nifi 实战
+
+## 实战说明
+
+通过 hivemq 创建一个 topic，发送这个topic 的message, 启动nifi 接受消息并且进行 distribute 到 linux os filesystem 和 HDFS。
+
  
