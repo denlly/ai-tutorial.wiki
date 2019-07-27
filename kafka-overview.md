@@ -150,23 +150,25 @@ Jul 17 18:38:59 kafka-centos systemd[1]: Started kafka.service.
 - 消费者，从主题中读取消息和数据。 
 
 首先，键入以下命令创建名为TutorialTopic的主题： 
-> ~/kafka/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 -- partitions 1 --topic TutorialTopic 
+> ~/kafka/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 -- partitions 1 --topic DenllyTopic 
 
 可以使用 __kafka-console-producer.sh__ 脚本从命令行创建生成器。 它期望Kafka服务器的主机 名，端口和主题名称作为参数。 
 
 通过键入以下内容将字符串“Hello，World”发布到TutorialTopic主题： 
 
-> echo "Hello, World" | ~/kafka/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic TutorialTopic > /dev/null
+> echo "Hello, Denly" | ~/kafka/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic DenllyTopic > /dev/null
 
 接下来，可以使用kafka-console-consumer.sh脚本创建Kafka使用者。 它期望ZooKeeper服 务器的主机名和端口，以及主题名称作为参数。 
 
 以下命令使用来自TutorialTopic的消息。 注意使用--from-beginning标志，它允许消费在消 费者启动之前发布的消息： 
 
-> ~/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic TutorialTopic - -from-beginning 
+> ~/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic DenllyTopic - -from-beginning 
 
-如果没有配置问题，终端中看到Hello，World： 
+如果没有配置问题，终端中看到Hello，Denly： 
 
-Hello, World 该脚本将继续运行，等待更多消息发布到该主题。 随意打开一个新的终端并启动一个生 产者发布更多的消息。 可在消费者的输出中看到它们。 
+Hello, Denly该脚本将继续运行，等待更多消息发布到该主题。 随意打开一个新的终端并启动一个生 产者发布更多的消息。 可在消费者的输出中看到它们。 效果如下图：
+
+![GIF](https://user-images.githubusercontent.com/16236428/61988245-0e48c380-b051-11e9-8659-02465dbdcbe1.gif)
 
 完成测试后，按CTRL + C以停止使用者脚本。 现在已经测试了安装，继续安装KafkaT。
 
@@ -175,10 +177,24 @@ KafkaT是Airbnb的一款工具，可让更轻松地查看有关Kafka群集的详
 
 > sudo yum install ruby ruby-devel make gcc patch
 
+![image](https://user-images.githubusercontent.com/16236428/61988274-b2cb0580-b051-11e9-9e52-e51222013c34.png)
+
 注意： 软件包如已安装， 它会跳过。 使用gem命令安装KafkaT： 
 
 > sudo gem install kafkat
 
+可能会出现,
+
+> YAML safe loading is not available. Please upgrade psych to a version that supports safe loading (>= 2.0).
+
+```
+$ gem update
+# 这个安装时间会很长
+
+$ gem install psych 
+or
+$ gem update psych
+```
 KafkaT使用.kafkatcfg作为配置文件来确定Kafka服务器的安装和日志目录。 它还应该 有一个条目将KafkaT指ZooKeeper实例。 
 
 创建一个名为.kafkatcfg的新文件： 
