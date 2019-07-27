@@ -420,5 +420,14 @@ offset = 29, key = 9, value = 9
 
 http://blog.jaceklaskowski.pl/2015/07/20/real-time-data-processing-using-apache- kafka-and-spark-streaming.html
 
+## 小结
+
+1. 这个案例难度并不高，但是需要注意的是，producer 和 consumer 分别是两个终端执行，
+2. 执行过程可能会循环输出类似下面的提示信息, 这是就需要使用 jps 查看 kafka 的服务是否启动。
+
+> [2019-07-27 02:12:16,811] WARN [Producer clientId=console-producer] Connection to node -1 could not be established. Broker may not be available. (org.apache.kafka.clients.NetworkClient)
+
+
 ## Apache Graphx (图运算）
+
 [TODO]
