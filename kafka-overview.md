@@ -149,18 +149,18 @@ Jul 17 18:38:59 kafka-centos systemd[1]: Started kafka.service.
 - 生产者，可以将记录和数据发布到主题。 
 - 消费者，从主题中读取消息和数据。 
 
-首先，键入以下命令创建名为TutorialTopic的主题： 
+首先，键入以下命令创建名为DenllyTopic 的主题： 
 > ~/kafka/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 -- partitions 1 --topic DenllyTopic 
 
 可以使用 __kafka-console-producer.sh__ 脚本从命令行创建生成器。 它期望Kafka服务器的主机 名，端口和主题名称作为参数。 
 
-通过键入以下内容将字符串“Hello，World”发布到TutorialTopic主题： 
+通过键入以下内容将字符串“Hello，World”发布到DenllyTopic 主题： 
 
 > echo "Hello, Denly" | ~/kafka/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic DenllyTopic > /dev/null
 
 接下来，可以使用kafka-console-consumer.sh脚本创建Kafka使用者。 它期望ZooKeeper服 务器的主机名和端口，以及主题名称作为参数。 
 
-以下命令使用来自TutorialTopic的消息。 注意使用--from-beginning标志，它允许消费在消 费者启动之前发布的消息： 
+以下命令使用来自DenllyTopic 的消息。 注意使用--from-beginning标志，它允许消费在消 费者启动之前发布的消息： 
 
 > ~/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic DenllyTopic - -from-beginning 
 
@@ -219,12 +219,15 @@ vi ~/.kafkatcfg
 Topic Partition Leader Replicas ISRs 
 __consumer_offsets 0 0 [0] [0] 
 __consumer_offsets 1 0 [0] [0] 
-TutorialTopic 0 0 [0] [0]
+DenllyTopic 0 0 [0] [0]
 ```
-可看到TutorialTopic以及__consumer_offsets，这是Kafka用于存储客户端相关信息的内部 主题。 可以忽略以__consumer_offsets开头的行。 要了解有关KafkaT的更多信息，请参阅其GitHub存储库。
+
+可看到DenllyTopic以及__consumer_offsets，这是Kafka用于存储客户端相关信息的内部 主题。 可以忽略以__consumer_offsets开头的行。 要了解有关KafkaT的更多信息，请参阅其GitHub存储库。
+
+![image](https://user-images.githubusercontent.com/16236428/61993718-593ef700-b0a2-11e9-84b1-7ec73cbfcff2.png)
+
 https://github.com/airbnb/kafkat
 
-你不需要下载，因为你已安装了。
 
 ## Java & Kafka 案例应用
 
@@ -303,9 +306,12 @@ public class SimpleProducer {
 
 javac -cp "/home/kafka/kafka/libs/*" ./SimpleProducer.java
 
-创建TOPIC:
+> TIP: 执行javac 时 有可能会出现 __./SimpleProducer.java:1: error: illegal character: '\ufeff'__ 类似这样的错误，这回令人很沮丧，这不是什么大问题。由于我们的 .java 文件的编码不正确导致的，如果需要修改编码 使用notepad++ 另存为 utf-8 没有BOM的编码格式的文件。
+> 当ls 会发现多一个.class 的文件
 
-~/kafka/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic TutorialTopic
+为Java程序调用创建新的TOPIC:
+
+~/kafka/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic JavaTopic
 
 利用Java 生产者程序发送信息:
 
@@ -386,16 +392,16 @@ javac -cp "/home/kafka/kafka/libs/*" ./SimpleConsumer.java
 
 启动Java 消费者程序接受信息(一直在运行):
 
-java -cp "/home/kafka/kafka/libs/*":. SimpleConsumer TutorialTopic
+java -cp "/home/kafka/kafka/libs/*":. SimpleConsumer DenllyTopic
 
 再启动Java 生产者程序发送信息:
 
-java -cp "/home/kafka/kafka/libs/*":. SimpleProducer TutorialTopic
+java -cp "/home/kafka/kafka/libs/*":. SimpleProducer DenllyTopic
 ```
 你会看到消费者程序显示如下接受信息：
 ```
-[kafka@master kafka_programming]$ java -cp "/home/kafka/kafka/libs/*":. SimpleConsumer TutorialTopic
-Subscribed to topic TutorialTopic
+[kafka@master kafka_programming]$ java -cp "/home/kafka/kafka/libs/*":. SimpleConsumer DenllyTopic
+Subscribed to topic DenllyTopic
 offset = 20, key = 0, value = 0
 offset = 21, key = 1, value = 1
 offset = 22, key = 2, value = 2
@@ -407,6 +413,8 @@ offset = 27, key = 7, value = 7
 offset = 28, key = 8, value = 8
 offset = 29, key = 9, value = 9
 ```
+
+![GIF](https://user-images.githubusercontent.com/16236428/61994411-7c6ea400-b0ac-11e9-89e2-02048570c91b.gif)
 
 ## Apache Kafka 和 Spark Stream 流媒体的实用案例：
 
