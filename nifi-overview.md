@@ -32,10 +32,13 @@ FlowFile：每条“用户数据”（即，用户带入NiFi进行处理和分�
 
 设置NiFi 
 
-> cd nifi-1.8.0 
-> vi conf/nifi.properties
-> nifi.web.http.host=10.0.0.31
-> nifi.web.http.port=8080
+```
+$ cd nifi-1.8.0 
+$ vi conf/nifi.properties
+$
+$ nifi.web.http.host=10.0.2.15
+$ nifi.web.http.port=8080
+```
 
 启动NiFi
 
@@ -50,12 +53,22 @@ Bootstrap Config File: /opt/hadoop/git/nifi/nifi-1.8.0/conf/bootstrap.conf
 
 在前台运行 
 bin/nifi.sh run 
+
+![image](https://user-images.githubusercontent.com/16236428/61996200-4b9a6900-b0c4-11e9-9cae-bb7056c69dea.png)
+
+注意，在
+
 在后台运行 
-bin/nifi.sh start 
+
+> bin/nifi.sh start 
+
 检查状态 
-bin/nifi.sh status 
+
+> bin/nifi.sh status 
+
 终止NiFi 
-bin/nifi.sh stop
+
+> bin/nifi.sh stop
 
 启动后通过浏览器链接
 http://<nifi server ip address>:8080/nifi/
@@ -74,8 +87,10 @@ http://localhost:32/nifi
 # HiveMQ
 
 消息发送机
-http://www.hivemq.com/demos/wesocket-client/
 
+http://www.hivemq.com/demos/websocket-client/
+
+clientID : clientId-E7T2L8tK0k
 定义一个主题
 
 # Nifi 实战
@@ -84,4 +99,54 @@ http://www.hivemq.com/demos/wesocket-client/
 
 通过 hivemq 创建一个 topic，发送这个topic 的message, 启动nifi 接受消息并且进行 distribute 到 linux os filesystem 和 HDFS。
 
+### 启动 nifi
+```
+$ cd /opt/hadoop/git/nifi/nifi-1.8.0
+$ bin/nifi.sh start 
+or
+$ bin/nifi.sh run
+```
+### 启动 hadoop
+
+```
+$ start-all.sh
+```
+
+### 配置hivemq 
+
+http://www.hivemq.com/demos/websocket-client/
+
+clientID : clientId-E7T2L8tK0k
+
+![image](https://user-images.githubusercontent.com/16236428/61996785-0a598780-b0cb-11e9-932b-2f7904f514fe.png)
+
+
+![image](https://user-images.githubusercontent.com/16236428/61996802-4391f780-b0cb-11e9-9b4a-b91c284cefce.png)
+
+### 配置 nifi
+经过第一步，我们已经启动了 nifi ，需要通过配置，点击 “processor”
  
+![image](https://user-images.githubusercontent.com/16236428/61996832-c1560300-b0cb-11e9-8d55-ff1bd01d9752.png)
+
+![image](https://user-images.githubusercontent.com/16236428/61996873-2c9fd500-b0cc-11e9-9d12-afc0c09d5ed6.png)
+
+设置 Max Queue Size 为 5
+
+这样就可以，启动这个 mqtt 消费者，接下来测试这个接收者是否能够收到消息
+
+![GIF](https://user-images.githubusercontent.com/16236428/61997038-1266f680-b0ce-11e9-8542-05efdb39dad1.gif)
+
+接下来我们需要让这些消息写入到 linux 物理文件系统中 配置一个 fileout 的 processor
+
+![image](https://user-images.githubusercontent.com/16236428/61997171-565afb00-b0d0-11e9-9863-ea59f823e6e8.png)
+
+![image](https://user-images.githubusercontent.com/16236428/61997181-6a066180-b0d0-11e9-84b9-721641d8bc0e.png)
+
+接下来测试一下是否通过hivemq sended message ，将消息写入文件系统
+
+![GIF](https://user-images.githubusercontent.com/16236428/61997351-00d41d80-b0d3-11e9-80ca-761ec9ce5fb8.gif)
+
+![image](https://user-images.githubusercontent.com/16236428/61997365-40026e80-b0d3-11e9-8a05-23678157c2a0.png)
+
+
+
