@@ -55,3 +55,26 @@ nifi + kafka
 8. 检查 fs 和 hdfs
 
 ## 加入 kafka
+
+9. 增加 PublishKafka 类型的 Processor 
+> kafka Brokers : localhost:9092
+> Topic Name: Denlly_demo_topic    //这个标题是HiveMQ 上设置的内容
+> label Settings: 勾选 Failure & success
+
+10. 启动kafka 的服务
+另打开一个putty ，使用 kafka 用户登录，检查状态
+> services kafka status
+
+11. 查看kafka 文件夹下 conf 
+确定启动端口是9092
+
+12. 回到nifi ,链接 ConsumeMQTT 到 publishkafka
+
+13. 另开一个Putty 打开一个kafka 的消费者
+> ~/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic Denlly_demo_topic --from-beginning
+14. 回到 hiveMQ 界面，发送消息，关注Kafka的消费者
+
+15. 恭喜你自己吧！
+
+## 心得
+这些心得
