@@ -90,3 +90,18 @@ google:
 4. 验证模型
 5. 部署模型
 6. 监控模型
+
+## 配置简单的 ML 的运行环境
+
+在最后配置一个简单的环境 
+
+1. python3.7
+1. pandas
+1. scikit-learn，numpy，scipy，
+1. Jupyter Notebook，
+1. or Anaconda
+
+![image](https://user-images.githubusercontent.com/16236428/62414509-04295500-b64f-11e9-88e5-8c05a6921348.png)
+
+
+
