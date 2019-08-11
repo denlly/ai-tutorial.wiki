@@ -25,5 +25,5 @@
 ## machine learning & AI
 ### [机器学习概述](ml-overview)
 ### [人工智能的生命周期](ai-lifecircle)
-### [实战 人脸识别](Face-Recognition)
+### [* 实战 人脸识别](Face-Recognition)
  [Features](Features)	
