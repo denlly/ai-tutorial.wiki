@@ -22,7 +22,7 @@
 ### [实战：垃圾邮件检测](email-filter)
 ### [讲解-数据整理](home-work)
 ···
-## machine learning
+## machine learning & AI
 ### [机器学习概述](ml-overview)
-### [人工智能的生命周期](ml-lifecircle)
+### [人工智能的生命周期](ai-lifecircle)
  [Features](Features)	
