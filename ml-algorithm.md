@@ -27,6 +27,14 @@
 
 在线性回归中，数据使用线性预测函数来建模，并且未知的模型参数也是通过数据来 估计。这些模型被叫做线性模型。最常用的线性回归建模是给定X值的y的条件均值是 X的映射函数。
 
+线性回归试图通过将线性方程拟合到观测数据来模拟两个变量之间的关系。一个变量被认为是解释变量（X），另一个变量被认为是因变量（y）。例如，建模者可能希望使用线性回归模型将个体的权重与其高度相关联。
+
+```
+Linear regression attempts to model the relationship between two variables by fitting a linear equation to observed data. One variable is considered to be an explanatory variable, and the other is considered to be a dependent variable. For example, a modeler might want to relate the weights of individuals to their heights using a linear regression model.
+
+from http://www.stat.yale.edu
+```
+
 ![image](https://user-images.githubusercontent.com/16236428/62836839-14b67c80-bc9a-11e9-93e0-8fd4eb310d65.png)
 
  ## 为什么使用线性回归
@@ -111,4 +119,8 @@
 1. 想一想在您学习和工作中，哪些任务可以进行线性回归学习应用?写段代码实
 现它!
 2. 两类正则化L1 和 L2 的区别?
+
+## 参考
+
+http://www.stat.yale.edu/Courses/1997-98/101/linreg.htm
  
